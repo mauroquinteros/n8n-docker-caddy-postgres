@@ -9,6 +9,8 @@ services:
       - caddy_data:/data
       - ${DATA_FOLDER}/caddy_config:/config
       - ${DATA_FOLDER}/caddy_config/Caddyfile:/etc/caddy/Caddyfile
+    depends_on:
+      - n8n
   postgres:
     image: postgres:16
     restart: always
